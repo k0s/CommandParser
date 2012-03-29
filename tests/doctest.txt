@@ -1,0 +1,11 @@
+Test CommandParser
+================
+
+The obligatory imports:
+
+    >>> import commandparser
+
+Run some tests.  This test will fail, please fix it:
+
+    >>> assert True == False
+

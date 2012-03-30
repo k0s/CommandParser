@@ -4,8 +4,13 @@ setup packaging script for CommandParser
 
 import os
 
-version = "0.1.1"
+version = "0.1.2"
 dependencies = []
+
+try:
+    import json
+except ImportError:
+    dependencies.append('simplejson')
 
 # allow use of setuptools/distribute or distutils
 kw = {}

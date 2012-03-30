@@ -159,12 +159,12 @@ class CommandParser(OptionParser):
         else:
             args = argspec.args[1:]
             optional = None
-        command = { 'doc': doc,
-                     'name': name,
-                     'args': args,
-                     'optional': optional,
-                     'varargs': argspec.varargs
-                     }
+        command = {'doc': doc,
+                   'name': name,
+                   'args': args,
+                   'optional': optional,
+                   'varargs': argspec.varargs
+                   }
         return command
 
     def commandargs2str(self, command):

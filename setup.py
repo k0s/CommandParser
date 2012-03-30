@@ -4,7 +4,7 @@ setup packaging script for CommandParser
 
 import os
 
-version = "0.0"
+version = "0.1"
 dependencies = []
 
 # allow use of setuptools/distribute or distutils

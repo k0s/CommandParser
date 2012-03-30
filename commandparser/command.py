@@ -9,6 +9,8 @@ import sys
 from optparse import OptionParser
 from pprint import pprint
 
+__all__ = ['Undefined', 'CommandParser']
+
 class Undefined(object):
   def __init__(self, default):
     self.default=default

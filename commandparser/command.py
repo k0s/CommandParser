@@ -227,6 +227,10 @@ class CommandParser(OptionParser):
                 elif value is False:
                     parser.add_option('--%s' % key, action='store_true',
                                       default=False, help=help)
+                elif isinstance(value, int):
+                    help += ' [DEFAULT: %s]' % value
+                    parser.add_option('--%s' % key, help=help,
+                                      type='int', default=value)
                 elif type(value) in set([type(()), type([])]):
                     if value:
                         help += ' [DEFAULT: %s]' % value

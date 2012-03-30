@@ -43,9 +43,9 @@ class CommandParser(OptionParser):
         OptionParser.add_option(self, *args, **kwargs)
 
     def print_help(self):
-        
+
         OptionParser.print_help(self)
-        
+
         # short descriptions for commands
         command_descriptions = [dict(name=i,
                                      description=self.commands[i]['doc'].strip().split('\n',1)[0])
@@ -61,7 +61,7 @@ class CommandParser(OptionParser):
 
     def parse(self, args=sys.argv[1:]):
         """global parse step"""
-        
+
         self.options, args = self.parse_args(args)
 
         # help/sanity check -- should probably be separated
@@ -184,7 +184,7 @@ class CommandParser(OptionParser):
         Parse a docstring and get at the section describing arguments
         - decoration: decoration character
         - delimeter: delimter character
-        
+
         Yields a tuple of the stripped docstring and the arguments help
         dictionary
         """
@@ -237,5 +237,5 @@ class CommandParser(OptionParser):
                     if value is not None:
                         help += ' [DEFAULT: %s]' % value
                     parser.add_option('--%s' % key, help=help, default=value)
-                                  
+
         return parser

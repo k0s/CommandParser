@@ -4,7 +4,7 @@ setup packaging script for CommandParser
 
 import os
 
-version = "0.1.2"
+version = "0.1.3"
 dependencies = []
 
 try:

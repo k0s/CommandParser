@@ -13,6 +13,9 @@ try:
 except ImportError:
     import simplejson as json
 
+# BBB python 2.4
+cleandoc = getattr(inspect, 'cleandoc', lambda x: x.strip())
+
 __all__ = ['Undefined', 'CommandParser']
 
 class Undefined(object):
@@ -159,22 +162,21 @@ class CommandParser(OptionParser):
     def command(self, function):
         name = function.func_name
         if function.__doc__:
-            doc = inspect.cleandoc(function.__doc__)
+            doc = cleandoc(function.__doc__)
         else:
             doc = ''
-        argspec = inspect.getargspec(function)
-        defaults = argspec.defaults
+        args, varargs, varkw, defaults = inspect.getargspec(function)
         if defaults:
-            args = argspec.args[1:-len(defaults)]
-            optional = dict(zip(argspec.args[-len(defaults):], defaults))
+            args = args[1:-len(defaults)]
+            optional = dict(zip(args[-len(defaults):], defaults))
         else:
-            args = argspec.args[1:]
+            args = args[1:]
             optional = None
         command = {'doc': doc,
                    'name': name,
                    'args': args,
                    'optional': optional,
-                   'varargs': argspec.varargs
+                   'varargs': varargs
                    }
         return command
 

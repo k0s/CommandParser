@@ -4,7 +4,7 @@ setup packaging script for CommandParser
 
 import os
 
-version = "0.1.3"
+version = "0.2"
 dependencies = []
 
 try:
@@ -39,7 +39,7 @@ setup(name='CommandParser',
       author='Jeff Hammel',
       author_email='jhammel@mozilla.com',
       url='http://k0s.org/hg/CommandParser',
-      license='',
+      license='MPL',
       packages=['commandparser'],
       include_package_data=True,
       zip_safe=False,

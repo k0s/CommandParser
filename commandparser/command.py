@@ -23,7 +23,6 @@ class Undefined(object):
         self.default=default
 
 class CommandParser(OptionParser):
-    # TODO: add `help` command
 
     def __init__(self, _class, description=None):
         self._class = _class
@@ -165,16 +164,16 @@ class CommandParser(OptionParser):
             doc = cleandoc(function.__doc__)
         else:
             doc = ''
-        args, varargs, varkw, defaults = inspect.getargspec(function)
+        _args, varargs, varkw, defaults = inspect.getargspec(function)
         if defaults:
-            args = args[1:-len(defaults)]
-            optional = dict(zip(args[-len(defaults):], defaults))
+            args = _args[1:-len(defaults)]
+            optional = dict(zip(_args[-len(defaults):], defaults))
         else:
-            args = args[1:]
+            args = _args[1:]
             optional = None
         command = {'doc': doc,
                    'name': name,
-                   'args': args,
+                   'args': args, # mandatory arguments
                    'optional': optional,
                    'varargs': varargs
                    }

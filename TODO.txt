@@ -1,3 +1,4 @@
 TODO:
 
 * add aliases automatically or e.g. by using the shortest match
+bhq/hq/

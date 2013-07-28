@@ -88,6 +88,13 @@ you can subclass then there's really not much extra code to write.
 
 See http://k0s.org/hg/CommandParser/file/tip/tests for tests and examples.
 
+
+Reference
+---------
+
+* https://pypi.python.org/pypi/clime/ is a similar effort
+
+
 ----
 
 Jeff Hammel
